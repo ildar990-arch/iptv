@@ -6,7 +6,7 @@ https://kino-1.catcast.tv/content/38617/index.m3u8
 #EXTINF:-1, Мосфильм. Золотая коллекция
 http://185.76.10.53:8080/srv5/mosfilm/tracks-v1a1/mono.m3u8?cid=144&did=5366158&m=1&rid=24397&token=2022b6576a65c40ede42a7d4941b5471
 #EXTINF:-1,Travel+Adventure HD
-http://95.181.17.14/dvr02/mobile2/TravAdHD/playlist.m3u8?&wmsAuthSign=c2VydmVyX3RpbWU9MTIvOS8yMDI2IDc6NDY6MzkgQU0maGFzaF92YWx1ZT1JeGRmLzZpREo1OVozK0twc1V1VkZ3PT0mdmFsaWRtaW51dGVzPTcyMCZpZD03Nzc=
+http://95.181.17.14/dvr02/mobile2/TravAdHD/playlist.m3u8?&wmsAuthSign=c2VydmVyX3RpbWU9MTIvMTAvMjAyNiA4OjA4OjE5IEFNJmhhc2hfdmFsdWU9czJFRDl3WTY1Y1hmWGl4NS9WUEVSUT09JnZhbGlkbWludXRlcz03MjAmaWQ9Nzc3
 #EXTINF:-1,Индийское кино
 http://188.113.190.12/329/index.m3u8
 #EXTINF:-1 ,НТВ Сериал
@@ -17,5 +17,7 @@ http://88.212.15.50/live/test_discovery_hd_hevc/playlist.m3u8
 http://185.76.10.53:8080/srv5/ntv_hit/tracks-v1a1/mono.m3u8?cid=144&did=5366158&m=1&rid=24397&token=2022b6576a65c40ede42a7d4941b5471
 #EXTINF:-1 tvg-logo="http://181.119.215.61:8000/playlist/tvg-logo/a0gq.png",Animal Planet HD
 http://181.119.215.61:8000/play/a0gq/index.m3u8
+#EXTINF:-1,National Geographic
+https://bl.rutube.ru/livestream/2619fc295c16585ef018041d88f14db0/index.m3u8?s=BS9Ob6IJpdPCIod3rmqGng&e=2096890188&scheme=https
 #EXTINF:-1 tvg-id="Rodnoe Kino" tvg-logo="https://githubusercontent.com",Родное Кино
 https://cdnvideo.ru
