@@ -3,12 +3,14 @@
 http://vod.tuva.ru/myplanet/index.m3u8
 #EXTINF:-1 tvg-logo="https://img.catcast.tv/uploads/25062020/logos/38617-5ef3d12196e3e.png",Кино 1 International
 https://kino-1.catcast.tv/content/38617/index.m3u8
+#EXTINF:-1 ,Мосфильм. Золотая коллекция
+https://cdn.rostelekom-cdn.sbs/live/0qBiTrlzlBls-uUN.m3u8
 #EXTINF:-1,Travel+Adventure HD
-http://95.181.17.14/dvr02/mobile2/TravAdHD/playlist.m3u8?&wmsAuthSign=c2VydmVyX3RpbWU9MTIvMTcvMjAyNiA4OjE1OjMyIFBNJmhhc2hfdmFsdWU9ZWdwZ3VES0lIeVVWblBPK3VHK2JFUT09JnZhbGlkbWludXRlcz03MjAmaWQ9Nzc3
+http://95.181.17.14/dvr02/mobile2/TravAdHD/playlist.m3u8?&wmsAuthSign=c2VydmVyX3RpbWU9MTIvMTgvMjAyNiA3OjUxOjM0IFBNJmhhc2hfdmFsdWU9Snh0U0FFUlVGWmg1ZkFBM2V3LzNrUT09JnZhbGlkbWludXRlcz03MjAmaWQ9Nzc3
 #EXTINF:-1,Индийское кино
 http://188.113.190.12/329/index.m3u8
-#EXTINF:-1,Travel Channel HD
-https://bl.rutube.ru/livestream/4196566bc9c3b7b854074ad1a9a2db36/index.m3u8?s=OUAzciuwrUJzUDov2xS-qA&e=2097538595&scheme=https
+#EXTINF:-1,Travel channel HD
+https://bl.rutube.ru/livestream/4196566bc9c3b7b854074ad1a9a2db36/index.m3u8?s=yQ7wg8PQuvWZ8aWClrmpQQ&e=2088589501&scheme=https
 #EXTINF:-1,НТВ Сериал
 http://cdn.ntv.ru/th_serial/mono.m3u8
 #EXTINF:-1, Nat Geo Wild
