@@ -3,21 +3,15 @@
 http://vod.tuva.ru/myplanet/index.m3u8
 #EXTINF:-1 tvg-logo="https://img.catcast.tv/uploads/25062020/logos/38617-5ef3d12196e3e.png",Кино 1 International
 https://kino-1.catcast.tv/content/38617/index.m3u8
+#EXTINF:-1 tvg-id="Travel+Adventure HD",Travel+Adventure HD
+http://bolshoe.tv
 #EXTINF:-1,Индийское кино
 http://188.113.190.12/329/index.m3u8
-#EXTINF:-1,Travel Channel HD
-https://bl.rutube.ru/livestream/4196566bc9c3b7b854074ad1a9a2db36/index.m3u8?s=OvMCQ3hjpTe7BfH13yAplQ&e=2097623556&scheme=https
-#EXTINF:-1 ,НТВ Сериал
-https://cdn.ntv.ru/th_serial/tracks-v1a1/playlist.m3u8
-#EXTINF:-1, Nat Geo Wild
-https://fr-01.smotret-televizor.sbs/live/9eD7ZRiubLh1wmIE.m3u8
-#EXTINF:-1 tvg-id="DiscoveryChannel.cz@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/27/Discovery_Channel_2019_symbol.svg/revision/latest?cb=20210804150956",Discovery Channel (Czech Republic)
-http://88.212.15.50/live/test_discovery_hd_hevc/playlist.m3u8
-#EXTINF:-1 ,НТВ Хит
-https://cdn.ntv.ru/th_hit/tracks-v1a1/playlist.m3u8
-#EXTINF:-1, Animal Planet
-https://fr-01.smotret-televizor.sbs/live/UJw5brwLnWZ9MxSG.m3u8
-#EXTINF:-1, National Geographic
-https://fr-01.smotret-televizor.sbs/live/v3znGluDKYie_PTb.m3u8
-#EXTINF:-1 tvg-id="Rodnoe Kino" tvg-logo="https://githubusercontent.com",Родное Кино
-https://cdnvideo.ru
+#EXTINF:-1 tvg-id="Travel Channel HD",Travel Channel HD
+https://rtbcdn.ru
+#EXTINF:-1 tvg-id="Discovery Channel",Discovery Channel
+https://rutube.ru
+#EXTINF:-1,Animal Planet
+https://bl.rutube.ru/livestream/4004c8f6817b9ae1bd0d418905ae2b02/index.m3u8?s=PDgxo-WVmil_146claVt9A&e=2097754099&scheme=https
+#EXTINF:-1,National Geographic
+https://bl.rutube.ru/livestream/2619fc295c16585ef018041d88f14db0/index.m3u8?s=1-7I-SToo-MrMY20zGiZnQ&e=2097754101&scheme=https
