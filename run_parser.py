@@ -1,4 +1,4 @@
-import urllib.request, urllib.error, urllib.parse, re, base64, ssl, os, shutil, time
+import urllib.request, urllib.error, urllib.parse, re, base64, ssl, os, shutil, time, json
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -25,58 +25,91 @@ FAVORITE_CHANNELS = [
     "родное кино", "любимое кино", "investigation discovery"
 ]
 
+# В "urls" можно указывать список резервов по приоритету (от лучшего к запасному)
 RESERVE_LINKS = {
     "моя планета": {
-        "url": "https://viju.su", 
+        "urls": ["https://viju.su"], 
         "tag": '#EXTINF:-1 tvg-id="Moya Planeta" tvg-logo="https://githubusercontent.com",Моя Планета'
     },
     "мосфильм золотая коллекция": {
-        "url": "https://footprint.net", 
+        "urls": ["https://footprint.net"], 
         "tag": '#EXTINF:-1 tvg-id="Mosfilm Zolotaya Kollektsiya" tvg-logo="https://githubusercontent.com",Мосфильм. Золотая коллекция'
     },
     "vf мосфильм": {
-        "url": "https://footprint.net", 
+        "urls": ["https://footprint.net"], 
         "tag": '#EXTINF:-1 tvg-id="vf-mosfilm" tvg-logo="https://githubusercontent.com",VF Мосфильм'
     },
     "телепутешествия": {
-        "url": "https://pctv.ru", 
+        "urls": ["https://pctv.ru"], 
         "tag": '#EXTINF:-1 tvg-id="Teleputeshestviya" tvg-logo="https://teletravel.tv",Телепутешествия'
     },
     "живая планета": {
-        "url": "https://viju.su", 
+        "urls": ["https://viju.su"], 
         "tag": '#EXTINF:-1 tvg-id="Zhivaya Planeta" tvg-logo="https://githubusercontent.com",Живая планета'
     },
     "родное кино": {
-        "url": "https://cdnvideo.ru", 
+        "urls": ["https://cdnvideo.ru"], 
         "tag": '#EXTINF:-1 tvg-id="Rodnoe Kino" tvg-logo="https://githubusercontent.com",Родное Кино'
     },
-    # --- ПРЯМЫЕ ПОТОКИ 1080p С АВТО-ПРОВЕРКОЙ СРОКА ТОКЕНА ---
+    # --- МНОГОУРОВНЕВЫЕ РЕЗЕРВЫ ДЛЯ НОВЫХ КАНАЛОВ ---
     "discovery": {
-        "url": "https://rtbcdn.ru",
-        "tag": '#EXTINF:-1 tvg-id="Discovery Channel",Discovery Channel',
-        "skip_check": True
+        "urls": [
+            "https://rtbcdn.ru",
+            "https://rutube.ru",
+            "https://rutube.ru"
+        ],
+        "tag": '#EXTINF:-1 tvg-id="Discovery Channel",Discovery Channel'
     },
     "investigation discovery": {
-        "url": "https://rtbcdn.ru",
-        "tag": '#EXTINF:-1 tvg-id="Investigation Discovery",Investigation Discovery',
-        "skip_check": True
+        "urls": [
+            "https://rtbcdn.ru",
+            "https://rutube.ru",
+            "https://rutube.ru"
+        ],
+        "tag": '#EXTINF:-1 tvg-id="Investigation Discovery",Investigation Discovery'
     },
     "national geographic": {
-        "url": "https://rtbcdn.ru",
-        "tag": '#EXTINF:-1 tvg-id="National Geographic",National Geographic',
-        "skip_check": True
+        "urls": [
+            "https://rtbcdn.ru",
+            "https://rutube.ru",
+            "https://rutube.ru"
+        ],
+        "tag": '#EXTINF:-1 tvg-id="National Geographic",National Geographic'
     },
     "travel adventure": {
-        "url": "http://bolshoe.tv",
-        "tag": '#EXTINF:-1 tvg-id="Travel+Adventure HD",Travel+Adventure HD',
-        "skip_check": True
+        "urls": [
+            "http://bolshoe.tv",
+            "http://95.181.17"
+        ],
+        "tag": '#EXTINF:-1 tvg-id="Travel+Adventure HD",Travel+Adventure HD'
     },
     "Travel Channel": {
-        "url": "https://rtbcdn.ru",
-        "tag": '#EXTINF:-1 tvg-id="Travel Channel HD",Travel Channel HD',
-        "skip_check": True
+        "urls": [
+            "https://rtbcdn.ru",
+            "https://rutube.ru",
+            "https://rutube.ru"
+        ],
+        "tag": '#EXTINF:-1 tvg-id="Travel Channel HD",Travel Channel HD'
     }
 }
+
+CACHE_FILE = "working_cache.json"
+
+def load_cache():
+    if os.path.exists(CACHE_FILE):
+        try:
+            with open(CACHE_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {}
+
+def save_cache(cache_data):
+    try:
+        with open(CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump(cache_data, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
 
 def decode_url(s):
     try: return base64.b64decode(s.encode("utf-8")).decode("utf-8")
@@ -89,7 +122,10 @@ def clean_group_title(tag_line):
     return re.sub(r'\s*group-title="[^"]*"', '', tag_line)
 
 def get_quality_score(c): 
-    return 10 if "HD" in str(c).upper() else 0
+    s = str(c).upper()
+    if "1080" in s or "FHD" in s: return 20
+    if "HD" in s or "720" in s: return 10
+    return 0
 
 def is_blocked_stream(url):
     url_lower = url.lower()
@@ -97,30 +133,20 @@ def is_blocked_stream(url):
         "tricolor", "cinerama", "36e", "56e", "dre", "scrambled", 
         "92.243.", "85.203.", "test-stream", "dummy"
     ]
-    for pattern in blocked_patterns:
-        if pattern in url_lower:
-            return True
-    return False
+    return any(pattern in url_lower for pattern in blocked_patterns)
 
 def is_token_expired(url):
-    """Проверяет, не истёк ли срок действия токена в ссылке (Rutube или wmsAuthSign)."""
     now_ts = time.time()
-    buffer_sec = 300  # Запас 5 минут до истечения
+    buffer_sec = 600  # Запас 10 минут до окончания срока действия токена
 
-    # 1. Проверка Rutube / rtbcdn (timestamp в URL или параметр e=)
     m_rtb = re.search(r'/(\d{10})/[a-f0-9]{32}/', url)
-    if m_rtb:
-        exp_ts = int(m_rtb.group(1))
-        if now_ts + buffer_sec >= exp_ts:
-            return True
+    if m_rtb and now_ts + buffer_sec >= int(m_rtb.group(1)):
+        return True
 
     m_exp = re.search(r'[?&]e=(\d{10})', url)
-    if m_exp:
-        exp_ts = int(m_exp.group(1))
-        if now_ts + buffer_sec >= exp_ts:
-            return True
+    if m_exp and now_ts + buffer_sec >= int(m_exp.group(1)):
+        return True
 
-    # 2. Проверка wmsAuthSign (Nimble / Bolshoe TV)
     m_wms = re.search(r'wmsAuthSign=([^&]+)', url)
     if m_wms:
         try:
@@ -129,39 +155,33 @@ def is_token_expired(url):
             params = dict(urllib.parse.parse_qsl(decoded))
             if 'server_time' in params and 'validminutes' in params:
                 srv_dt = datetime.strptime(params['server_time'], "%m/%d/%Y %I:%M:%S %p").replace(tzinfo=timezone.utc)
-                valid_mins = int(params['validminutes'])
-                exp_ts = (srv_dt + timedelta(minutes=valid_mins)).timestamp()
+                exp_ts = (srv_dt + timedelta(minutes=int(params['validminutes']))).timestamp()
                 if now_ts + buffer_sec >= exp_ts:
                     return True
         except Exception:
             pass
-
     return False
 
 def check_url(url):
+    """Проверяет не только HTTP 200, но и наличие реального HLS-плейлиста внутри."""
     if is_blocked_stream(url) or is_token_expired(url):
         return False
     try:
         headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
             "Referer": "https://rutube.ru"
         }
         req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=4) as r: 
-            return r.status == 200
-    except: 
+        with urllib.request.urlopen(req, timeout=5) as r:
+            if r.status != 200:
+                return False
+            # Читаем первые 2048 байт, чтобы убедиться, что это живой плейлист, а не заглушка
+            chunk = r.read(2048).decode("utf-8", errors="ignore")
+            if "#EXTM3U" in chunk and ("#EXTINF" in chunk or "#EXT-X-STREAM-INF" in chunk):
+                return True
+            return False
+    except Exception:
         return False
-
-def check_reserve_url(reserve_item):
-    """Проверяет резервную ссылку с учётом срока токена и флага skip_check."""
-    url = reserve_item["url"]
-    if is_blocked_stream(url):
-        return False
-    if is_token_expired(url):
-        return False
-    if reserve_item.get("skip_check"):
-        return True
-    return check_url(url)
 
 def parse_source(enc_url):
     url = decode_url(enc_url)
@@ -178,7 +198,7 @@ def parse_source(enc_url):
                 elif l.startswith("http") and cur: 
                     res.append((cur, l))
                     cur = ""
-    except: 
+    except Exception:
         pass
     return res
 
@@ -192,7 +212,9 @@ def is_strict_match(fav_clean, cand_clean):
 
 def main():
     ssl._create_default_https_context = ssl._create_unverified_context
+    cache = load_cache()
     all_p = []
+
     with ThreadPoolExecutor(max_workers=12) as ex:
         futures = [ex.submit(parse_source, s) for s in ENCRYPTED_SOURCES]
         for f in as_completed(futures): 
@@ -218,23 +240,3 @@ def main():
                 elif fav == "моя стихия" and ("моястихия" in c_name or is_strict_match("морской", c_name)):
                     ok = True
                 elif fav not in ["нтвсериал", "телепутешествия", "discovery", "моя стихия"]:
-                    ok = is_strict_match(fav, c_name)
-                    
-                if ok:
-                    std = FAVORITE_CHANNELS[i]
-                    if std not in matched: matched[std] = []
-                    matched[std].append((inf, url)); break
-                    
-    final = ["#EXTM3U\n"]
-    added = set()
-    
-    for ch in FAVORITE_CHANNELS:
-        done = False
-        
-        if ch in RESERVE_LINKS:
-            r = RESERVE_LINKS[ch]
-            if r["url"] not in added and check_reserve_url(r):
-                final.append(f"{r['tag']}\n{r['url']}\n")
-                added.add(r["url"])
-                done = True
-            else:
