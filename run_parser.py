@@ -1,23 +1,28 @@
-import urllib.request, urllib.parse, re, base64, ssl, os, shutil, time, json
+import urllib.request, urllib.error, urllib.parse, re, base64, ssl, os, shutil, time, json
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from sources_config import ENCRYPTED_SOURCES, FAVORITE_CHANNELS, RESERVE_LINKS
 
 CACHE_FILE = "working_cache.json"
 
-# Синонимы, под которыми каналы часто встречаются в плейлистах
 CHANNEL_ALIASES = {
     "nat geo wild": ["natgeowild", "nationalgeographicwild"],
     "viju explore": ["vijuexplore", "viasatexplore"],
     "нтв сериал": ["нтвсериал", "нтвсериалы"],
     "нтв хит": ["нтвхит"],
     "живая планета": ["живаяпланета", "zhivayaplaneta"],
-    "телепутешествия": ["телепутешествия", "teleputeshestviya"],
+    "телепутешествия": ["телепутешествия", "teleputeshestviya", "телеканалтелепутешествия"],
     "глазами туриста": ["глазамитуриста", "glazamiturista"],
     "родное кино": ["родноекино", "rodnoekino"],
     "любимое кино": ["любимоекино", "lyubimoekino"],
-    "моя стихия": ["моястихия", "морской"],
-    "vf мосфильм": ["vfмосфильм", "мосфильмhd", "мосфильм"]
+    "моя стихия": ["моястихия", "морской", "телеканалморской"],
+    "vf мосфильм": ["vfмосфильм", "мосфильм", "мосфильмhd"]
+}
+
+# Каналы, чьи потоки часто заблокированы по IP для серверов GitHub (США), но работают в РФ
+GEO_RESTRICTED_CHANNELS = {
+    "нтв сериал", "нтв хит", "живая планета", "глазами туриста",
+    "родное кино", "любимое кино", "телепутешествия", "моя стихия", "vf мосфильм"
 }
 
 def load_cache():
@@ -43,20 +48,23 @@ def decode_url(s):
         return ""
 
 def clean_string(s):
-    # Убираем содержимое скобок (например, "(резерв)", "(1080p)") и спецсимволы
     s_no_brackets = re.sub(r"\([^)]*\)|\[[^\]]*\]", "", s.lower())
     return re.sub(r"[^a-zA-Z0-9а-яёА-ЯЁ]", "", s_no_brackets)
 
 def clean_group_title(tag):
     return re.sub(r'\s*group-title="[^"]*"', '', tag)
 
-def get_quality_score(c):
+def get_quality_score(c, url=""):
+    score = 0
     s = str(c).upper()
     if "1080" in s or "FHD" in s:
-        return 20
-    if "HD" in s or "720" in s:
-        return 10
-    return 0
+        score += 20
+    elif "HD" in s or "720" in s:
+        score += 10
+    # Повышаем приоритет свежих российских зеркал
+    if any(dom in url.lower() for dom in ["rutube", "rtbcdn", "yandex", "vkuser", "ngenix", "cdnvideo", "smolnp", "ngrch"]):
+        score += 15
+    return score
 
 def is_blocked_stream(url):
     u = url.lower()
@@ -128,12 +136,14 @@ def match_channel(fav_raw, fav_clean, c_name):
         return "nationalgeographic" in c_name and "wild" not in c_name
     if fav_clean == "телепутешествия":
         return "телепутешествия" in c_name and not any(x in c_name for x in ["hd2", "world", "международный"])
+    if fav_clean == "vfмосфильм":
+        return ("мосфильм" in c_name and "золотая" not in c_name) or "vfмосфильм" in c_name
 
     variants = CHANNEL_ALIASES.get(fav_raw.lower(), [fav_clean])
     for v in variants:
         if c_name == v:
             return True
-        for suf in ["hd", "fhd", "50fps", "orig", "ru", "tv", "тв"]:
+        for suf in ["hd", "fhd", "50fps", "orig", "ru", "tv", "тв", "1080", "720", "0", "2"]:
             if c_name == v + suf:
                 return True
     return False
@@ -187,7 +197,8 @@ def main():
                 print(f"[CACHE] {ch} -> из кэша")
 
         if not done and ch in matched:
-            matched[ch].sort(key=lambda x: get_quality_score(x[0]), reverse=True)
+            matched[ch].sort(key=lambda x: get_quality_score(x[0], x[1]), reverse=True)
+            # Сначала ищем с прямой проверкой доступности
             for inf, url in matched[ch]:
                 if url not in added and ".m3u" in url.lower() and check_url(url):
                     c_inf = clean_group_title(inf)
@@ -197,6 +208,17 @@ def main():
                     done = True
                     print(f"[FALLBACK] {ch} -> новый поток")
                     break
+
+            # Если не ответил из-за гео-блокировки США, берём лучший незаблокированный поток для РФ
+            if not done and ch.lower() in GEO_RESTRICTED_CHANNELS:
+                for inf, url in matched[ch]:
+                    if url not in added and ".m3u" in url.lower() and not is_blocked_stream(url) and not is_token_expired(url):
+                        c_inf = clean_group_title(inf)
+                        final.append(f"{c_inf}\n{url}\n")
+                        added.add(url)
+                        done = True
+                        print(f"[GEO-FALLBACK] {ch} -> взят поток для РФ (без пинга из США)")
+                        break
 
         if not done:
             found_cnt = len(matched.get(ch, []))
@@ -216,3 +238,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
