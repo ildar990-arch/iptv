@@ -5,6 +5,21 @@ from sources_config import ENCRYPTED_SOURCES, FAVORITE_CHANNELS, RESERVE_LINKS
 
 CACHE_FILE = "working_cache.json"
 
+# Синонимы, под которыми каналы часто встречаются в плейлистах
+CHANNEL_ALIASES = {
+    "nat geo wild": ["natgeowild", "nationalgeographicwild"],
+    "viju explore": ["vijuexplore", "viasatexplore"],
+    "нтв сериал": ["нтвсериал", "нтвсериалы"],
+    "нтв хит": ["нтвхит"],
+    "живая планета": ["живаяпланета", "zhivayaplaneta"],
+    "телепутешествия": ["телепутешествия", "teleputeshestviya"],
+    "глазами туриста": ["глазамитуриста", "glazamiturista"],
+    "родное кино": ["родноекино", "rodnoekino"],
+    "любимое кино": ["любимоекино", "lyubimoekino"],
+    "моя стихия": ["моястихия", "морской"],
+    "vf мосфильм": ["vfмосфильм", "мосфильмhd", "мосфильм"]
+}
+
 def load_cache():
     if os.path.exists(CACHE_FILE):
         try:
@@ -28,7 +43,9 @@ def decode_url(s):
         return ""
 
 def clean_string(s):
-    return re.sub(r"[^a-zA-Z0-9а-яёА-ЯЁ]", "", s.lower())
+    # Убираем содержимое скобок (например, "(резерв)", "(1080p)") и спецсимволы
+    s_no_brackets = re.sub(r"\([^)]*\)|\[[^\]]*\]", "", s.lower())
+    return re.sub(r"[^a-zA-Z0-9а-яёА-ЯЁ]", "", s_no_brackets)
 
 def clean_group_title(tag):
     return re.sub(r'\s*group-title="[^"]*"', '', tag)
@@ -91,7 +108,7 @@ def parse_source(enc):
     res = []
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=8) as r:
+        with urllib.request.urlopen(req, timeout=10) as r:
             cur = ""
             for line in r.read().decode("utf-8", errors="ignore").splitlines():
                 line = line.strip()
@@ -104,29 +121,32 @@ def parse_source(enc):
         pass
     return res
 
-def is_strict_match(fav, cand):
-    if fav == cand:
-        return True
-    return any(cand == fav + suf for suf in ["hd", "fhd", "50fps", "orig"])
+def match_channel(fav_raw, fav_clean, c_name):
+    if fav_clean == "discovery":
+        return "discovery" in c_name and not any(x in c_name for x in ["science", "world", "investigation", "id"])
+    if fav_clean == "nationalgeographic":
+        return "nationalgeographic" in c_name and "wild" not in c_name
+    if fav_clean == "телепутешествия":
+        return "телепутешествия" in c_name and not any(x in c_name for x in ["hd2", "world", "международный"])
 
-def match_channel(fav, c_name):
-    if fav == "нтвсериал":
-        return c_name in ["нтвсериал", "нтвсериалы"]
-    if fav == "телепутешествия":
-        return fav in c_name and not any(x in c_name for x in ["hd2", "world", "международный"])
-    if fav == "discovery":
-        return fav in c_name and "science" not in c_name and "world" not in c_name
-    if fav == "моя стихия":
-        return "моястихия" in c_name or is_strict_match("морской", c_name)
-    return is_strict_match(fav, c_name)
+    variants = CHANNEL_ALIASES.get(fav_raw.lower(), [fav_clean])
+    for v in variants:
+        if c_name == v:
+            return True
+        for suf in ["hd", "fhd", "50fps", "orig", "ru", "tv", "тв"]:
+            if c_name == v + suf:
+                return True
+    return False
 
 def main():
     ssl._create_default_https_context = ssl._create_unverified_context
     cache = load_cache()
     all_p = []
-    with ThreadPoolExecutor(max_workers=12) as ex:
+    with ThreadPoolExecutor(max_workers=17) as ex:
         for f in as_completed([ex.submit(parse_source, s) for s in ENCRYPTED_SOURCES]):
             all_p.extend(f.result())
+
+    print(f"Загружено строк из всех источников: {len(all_p)}")
 
     matched = {}
     fav_c = [clean_string(ch) for ch in FAVORITE_CHANNELS]
@@ -138,7 +158,7 @@ def main():
         if "скораяпомощь" in c_name:
             continue
         for i, fav in enumerate(fav_c):
-            if match_channel(fav, c_name):
+            if match_channel(FAVORITE_CHANNELS[i], fav, c_name):
                 matched.setdefault(FAVORITE_CHANNELS[i], []).append((inf, url))
                 break
 
@@ -179,7 +199,8 @@ def main():
                     break
 
         if not done:
-            print(f"[WARN] {ch} -> не найден")
+            found_cnt = len(matched.get(ch, []))
+            print(f"[WARN] {ch} -> не найден (кандидатов в плейлистах: {found_cnt})")
 
     save_cache(cache)
 
@@ -195,4 +216,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
