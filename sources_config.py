@@ -1,4 +1,5 @@
 ENCRYPTED_SOURCES = [
+    # --- ВАШИ ИСХОДНЫЕ ИСТОЧНИКИ ---
     "aHR0cHM6Ly9zYXRexHByZXNzdHYucnUvYXBrL3NldHYubTN1",                                                # satexpresstv.ru
     "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0RpbW9ub3ZpY2gvVFYvRGltb25vdmljaC9GUkVFL1RW",       # Dimonovich FREE TV
     "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0lQWTFTSEFSRUQvVmVyb25hVFYvcmVmcy9oZWFkcy9tYWluL1Zlcm9uYVRWLm0zdQ==", # VeronaTV
@@ -10,7 +11,14 @@ ENCRYPTED_SOURCES = [
     "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0xhbmVpay9pcHR2L21hc3Rlci9pcHR2Lm0zdQ==",            # Laneik iptv list
     "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tLzFtcGgvaXB0di9tYWluL2JpZy1pcHR2Lm0zdQ==",            # big-iptv aggregator
     "aHR0cHM6Ly9zbW9sbnAuZ2l0aHViLmlvL0lQVFZydS9JUFRWc3RhYmxlLm0zdTg=",                               # IPTVru Stable Mirror
-    "aHR0cHM6Ly9zbW9sbnAuZ2l0aHViLmlvL0lQVFZydS9JUFRWcnUubTN1"                                         # IPTVru Main Mirror
+    "aHR0cHM6Ly9zbW9sbnAuZ2l0aHViLmlvL0lQVFZydS9JUFRWcnUubTN1",                                        # IPTVru Main Mirror
+
+    # --- НОВЫЕ ДОПОЛНИТЕЛЬНЫЕ ИСТОЧНИКИ ---
+    "aHR0cHM6Ly9uZ3JjaC5naXRodWIuaW8vaXB0di9ydV9mdWxsLm0zdQ==",                                        # ngrch/iptv ru_full.m3u
+    "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0Nyb2NvVXNlci96YWJhdmEtcHJvamVjdC9yZWZzL2hlYWRzL21haW4vemFiYXZhLWZ1bGwubTN1", # zabava-full.m3u
+    "aHR0cHM6Ly9pcHR2LW9yZy5naXRodWIuaW8vaXB0di9jb3VudHJpZXMvcnUubTN1",                               # iptv-org Russia
+    "aHR0cHM6Ly9pcHR2LW9yZy5naXRodWIuaW8vaXB0di9jYXRlZ29yaWVzL2RvY3VtZW50YXJ5Lm0zdQ==",                 # iptv-org Documentary
+    "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0ZyZWUtVFYvSVBUVi9tYXN0ZXIvcGxheWxpc3RzL3BsYXlsaXN0X3J1c3NpYS5tM3U4" # Free-TV Russia
 ]
 
 FAVORITE_CHANNELS = [
