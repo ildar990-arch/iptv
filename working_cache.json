@@ -1,0 +1,22 @@
+{
+  "моя планета": {
+    "inf": "#EXTINF:-1,Моя Планета",
+    "url": "http://vod.tuva.ru/myplanet/index.m3u8"
+  },
+  "кино 1 international": {
+    "inf": "#EXTINF:-1 tvg-logo=\"https://img.catcast.tv/uploads/25062020/logos/38617-5ef3d12196e3e.png\",Кино 1 International",
+    "url": "https://kino-1.catcast.tv/content/38617/index.m3u8"
+  },
+  "индийское кино": {
+    "inf": "#EXTINF:-1,Индийское кино",
+    "url": "http://188.113.190.12/329/index.m3u8"
+  },
+  "animal planet": {
+    "inf": "#EXTINF:-1,Animal Planet",
+    "url": "https://bl.rutube.ru/livestream/4004c8f6817b9ae1bd0d418905ae2b02/index.m3u8?s=PDgxo-WVmil_146claVt9A&e=2097754099&scheme=https"
+  },
+  "national geographic": {
+    "inf": "#EXTINF:-1,National Geographic",
+    "url": "https://bl.rutube.ru/livestream/2619fc295c16585ef018041d88f14db0/index.m3u8?s=1-7I-SToo-MrMY20zGiZnQ&e=2097754101&scheme=https"
+  }
+}

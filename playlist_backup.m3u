@@ -1,0 +1,17 @@
+#EXTM3U
+#EXTINF:-1,Моя Планета
+http://vod.tuva.ru/myplanet/index.m3u8
+#EXTINF:-1 tvg-logo="https://img.catcast.tv/uploads/25062020/logos/38617-5ef3d12196e3e.png",Кино 1 International
+https://kino-1.catcast.tv/content/38617/index.m3u8
+#EXTINF:-1 tvg-id="Travel+Adventure HD",Travel+Adventure HD
+http://bolshoe.tv
+#EXTINF:-1,Индийское кино
+http://188.113.190.12/329/index.m3u8
+#EXTINF:-1 tvg-id="Travel Channel HD",Travel Channel HD
+https://rtbcdn.ru
+#EXTINF:-1 tvg-id="Discovery Channel",Discovery Channel
+https://rutube.ru
+#EXTINF:-1,Animal Planet
+https://bl.rutube.ru/livestream/4004c8f6817b9ae1bd0d418905ae2b02/index.m3u8?s=PDgxo-WVmil_146claVt9A&e=2097754099&scheme=https
+#EXTINF:-1,National Geographic
+https://bl.rutube.ru/livestream/2619fc295c16585ef018041d88f14db0/index.m3u8?s=1-7I-SToo-MrMY20zGiZnQ&e=2097754101&scheme=https
