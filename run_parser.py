@@ -25,7 +25,6 @@ FAVORITE_CHANNELS = [
     "родное кино", "любимое кино", "investigation discovery"
 ]
 
-# В "urls" можно указывать список резервов по приоритету (от лучшего к запасному)
 RESERVE_LINKS = {
     "моя планета": {
         "urls": ["https://viju.su"], 
@@ -51,7 +50,6 @@ RESERVE_LINKS = {
         "urls": ["https://cdnvideo.ru"], 
         "tag": '#EXTINF:-1 tvg-id="Rodnoe Kino" tvg-logo="https://githubusercontent.com",Родное Кино'
     },
-    # --- МНОГОУРОВНЕВЫЕ РЕЗЕРВЫ ДЛЯ НОВЫХ КАНАЛОВ ---
     "discovery": {
         "urls": [
             "https://rtbcdn.ru",
@@ -112,8 +110,10 @@ def save_cache(cache_data):
         pass
 
 def decode_url(s):
-    try: return base64.b64decode(s.encode("utf-8")).decode("utf-8")
-    except: return ""
+    try:
+        return base64.b64decode(s.encode("utf-8")).decode("utf-8")
+    except Exception:
+        return ""
 
 def clean_string(s): 
     return re.sub(r"[^a-zA-Z0-9а-яёА-ЯЁ]", "", s.lower())
@@ -123,8 +123,10 @@ def clean_group_title(tag_line):
 
 def get_quality_score(c): 
     s = str(c).upper()
-    if "1080" in s or "FHD" in s: return 20
-    if "HD" in s or "720" in s: return 10
+    if "1080" in s or "FHD" in s:
+        return 20
+    if "HD" in s or "720" in s:
+        return 10
     return 0
 
 def is_blocked_stream(url):
@@ -137,7 +139,7 @@ def is_blocked_stream(url):
 
 def is_token_expired(url):
     now_ts = time.time()
-    buffer_sec = 600  # Запас 10 минут до окончания срока действия токена
+    buffer_sec = 600
 
     m_rtb = re.search(r'/(\d{10})/[a-f0-9]{32}/', url)
     if m_rtb and now_ts + buffer_sec >= int(m_rtb.group(1)):
@@ -163,7 +165,6 @@ def is_token_expired(url):
     return False
 
 def check_url(url):
-    """Проверяет не только HTTP 200, но и наличие реального HLS-плейлиста внутри."""
     if is_blocked_stream(url) or is_token_expired(url):
         return False
     try:
@@ -175,7 +176,6 @@ def check_url(url):
         with urllib.request.urlopen(req, timeout=5) as r:
             if r.status != 200:
                 return False
-            # Читаем первые 2048 байт, чтобы убедиться, что это живой плейлист, а не заглушка
             chunk = r.read(2048).decode("utf-8", errors="ignore")
             if "#EXTM3U" in chunk and ("#EXTINF" in chunk or "#EXT-X-STREAM-INF" in chunk):
                 return True
@@ -185,7 +185,8 @@ def check_url(url):
 
 def parse_source(enc_url):
     url = decode_url(enc_url)
-    if not url: return []
+    if not url:
+        return []
     res = []
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -194,7 +195,8 @@ def parse_source(enc_url):
             cur = ""
             for l in lines:
                 l = l.strip()
-                if l.startswith("#EXTINF"): cur = l
+                if l.startswith("#EXTINF"):
+                    cur = l
                 elif l.startswith("http") and cur: 
                     res.append((cur, l))
                     cur = ""
@@ -204,39 +206,3 @@ def parse_source(enc_url):
 
 def is_strict_match(fav_clean, cand_clean):
     if fav_clean == cand_clean:
-        return True
-    for suffix in ["hd", "fhd", "50fps", "orig"]:
-        if cand_clean == fav_clean + suffix:
-            return True
-    return False
-
-def main():
-    ssl._create_default_https_context = ssl._create_unverified_context
-    cache = load_cache()
-    all_p = []
-
-    with ThreadPoolExecutor(max_workers=12) as ex:
-        futures = [ex.submit(parse_source, s) for s in ENCRYPTED_SOURCES]
-        for f in as_completed(futures): 
-            all_p.extend(f.result())
-            
-    matched = {}
-    fav_c = [clean_string(ch) for ch in FAVORITE_CHANNELS]
-    for inf, url in all_p:
-        m = re.search(r",([^,\n\r]+)$", inf)
-        if m:
-            name = m.group(1).strip()
-            c_name = clean_string(name)
-            if "скораяпомощь" in c_name: 
-                continue
-            for i, fav in enumerate(fav_c):
-                ok = False
-                if fav == "нтвсериал" and c_name in ["нтвсериал", "нтвсериалы"]: 
-                    ok = True
-                elif fav == "телепутешествия" and fav in c_name and not any(x in c_name for x in ["hd2", "world", "международный"]): 
-                    ok = True
-                elif fav == "discovery" and fav in c_name and "science" not in c_name and "world" not in c_name: 
-                    ok = True
-                elif fav == "моя стихия" and ("моястихия" in c_name or is_strict_match("морской", c_name)):
-                    ok = True
-                elif fav not in ["нтвсериал", "телепутешествия", "discovery", "моя стихия"]:
