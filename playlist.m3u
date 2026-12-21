@@ -13,18 +13,24 @@ http://bolshoe.tv
 http://188.113.190.12/329/index.m3u8
 #EXTINF:-1 tvg-id="Travel Channel HD",Travel Channel HD
 https://rtbcdn.ru
-#EXTINF:-1, НТВ Сериал
-https://cdn.ntv.ru/th_serial/index.m3u8
-#EXTINF:-1 tvg-id="NationalGeographicWild.us@East" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png",National Geographic Wild (United States) (1080p)
-http://23.237.104.106:8080/USA_NAT_GEO_WILD/index.m3u8
+#EXTINF:-1 ,Телепутешествия
+https://cdn.rostelekom-cdn.sbs/live/VAKZmSovoMeufxQR.m3u8
+#EXTINF:-1 ,Моя стихия
+https://cdn.rostelekom-cdn.sbs/live/LVT-_w1PkPJ-xYPV.m3u8
+#EXTINF:-1 ,НТВ-Сериал
+https://cdn.rostelekom-cdn.sbs/live/m4gJm_JNDxBwHYwW.m3u8
+#EXTINF:-1 tvg-id="NationalGeographicWild.ro@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png",National Geographic Wild (Romania) HD (1080i)
+https://rundle.tv/proxy5.php?src=https://flash1.bogulus1.cfd/wild/usergenr9qsi5gt.m3u8
 #EXTINF:-1 tvg-id="ViasatExplore.bg@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/71/Viasat_Explore_2026.svg" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",Viasat Explore (Bulgaria) (1080p)
 https://shift03.isp.bg/ViasatExplorer_HD/index.m3u8
 #EXTINF:-1 tvg-id="Discovery Channel",Discovery Channel
 https://rutube.ru
-#EXTINF:-1 tvg-id="ntv-xit" tvg-logo="https://ngrch.github.io/iptv/logos/ntv_hit.png", НТВ Хит
-https://cdn.ntv.ru/th_hit/index.m3u8
+#EXTINF:-1 ,НТВ-Хит
+https://cdn.rostelekom-cdn.sbs/live/VM4RRFgSw1UJgWNA.m3u8
 #EXTINF:-1 tvg-id="ZhivayaPlaneta.ru@SD" tvg-logo="https://i.imgur.com/onNv1tM.png",Zhivaya Planeta (576p)
 http://31.148.48.15/Zhivaya_Planeta/index.m3u8
+#EXTINF:-1 ,Глазами туриста
+https://cdn.rostelekom-cdn.sbs/live/Brupr2ezVoGl8cO1.m3u8
 #EXTINF:-1,Animal Planet
 https://bl.rutube.ru/livestream/4004c8f6817b9ae1bd0d418905ae2b02/index.m3u8?s=PDgxo-WVmil_146claVt9A&e=2097754099&scheme=https
 #EXTINF:-1,National Geographic
