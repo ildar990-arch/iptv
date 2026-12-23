@@ -35,8 +35,8 @@ https://cdn.rostelekom-cdn.sbs/live/Brupr2ezVoGl8cO1.m3u8
 https://bl.rutube.ru/livestream/4004c8f6817b9ae1bd0d418905ae2b02/index.m3u8?s=PDgxo-WVmil_146claVt9A&e=2097754099&scheme=https
 #EXTINF:-1 tvg-id="NationalGeographic.mx@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic (1080p)
 http://138.121.15.230:9002/NAT-GEO/index.m3u8
-#EXTINF:-1 tvg-id="RodnoeKino.ru@SD" tvg-logo="https://i.imgur.com/H70LxoZ.png",Rodnoe Kino (576p)
-http://31.148.48.15/Rodnoe_kino/index.m3u8
+#EXTINF:-1 catchup="append" catchup-days="7" catchup-type="flussonic",Родное кино
+http://hls.stb.md/RODNOIE_KINO_H264/video.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpcCI6IjEwOS4yMDEuMTUyLjE4MSIsIm5iZiI6MTc5ODAxMjAwMywiZXhwIjoxNzk4MDk4NDAzLCJpYXQiOjE3OTgwMTIwMDMsImlzcyI6InN0Yi5zdGFybmV0Lm1kIn0.MPKCN7aNzOJc0kk5JVFc_W7Kx0B-cHFUH_H6Lbjwlnk
 #EXTINF:-1,Любимое кино
 http://31.210.208.171:8080/lubimoe_kino/index.m3u8?token=+W2MSER
 #EXTINF:-1,Investigation Discovery
