@@ -54,5 +54,13 @@
   "живая планета": {
     "inf": "#EXTINF:-1 ,Живая планета",
     "url": "https://cdn.rostelekom-cdn.sbs/live/AUROCpTCTMOh-DeR.m3u8"
+  },
+  "глазами туриста": {
+    "inf": "#EXTINF:-1,Глазами Туриста",
+    "url": "https://str2.tvcom.uz/163/index.m3u8?token=a47f68a410519c236aa2d97aa2563f07"
+  },
+  "родное кино": {
+    "inf": "#EXTINF:-1,Родное кино",
+    "url": "https://str5.tvcom.uz/56/index.m3u8?token=a47f68a410519c236aa2d97aa2563f07"
   }
 }
