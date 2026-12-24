@@ -15,8 +15,6 @@ http://188.113.190.12/329/index.m3u8
 https://rtbcdn.ru
 #EXTINF:-1 ,Телепутешествия
 https://cdn.rostelekom-cdn.sbs/live/VAKZmSovoMeufxQR.m3u8
-#EXTINF:-1 ,Моя стихия
-https://cdn.rostelekom-cdn.sbs/live/LVT-_w1PkPJ-xYPV.m3u8
 #EXTINF:-1 ,НТВ-Сериал
 https://cdn.rostelekom-cdn.sbs/live/m4gJm_JNDxBwHYwW.m3u8
 #EXTINF:-1 tvg-id="NationalGeographicWild.us@East" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png",National Geographic Wild (United States) (1080p)
@@ -29,14 +27,14 @@ https://rutube.ru
 https://cdn.rostelekom-cdn.sbs/live/VM4RRFgSw1UJgWNA.m3u8
 #EXTINF:-1 ,Живая планета
 https://cdn.rostelekom-cdn.sbs/live/AUROCpTCTMOh-DeR.m3u8
-#EXTINF:-1 ,Глазами туриста
-https://cdn.rostelekom-cdn.sbs/live/Brupr2ezVoGl8cO1.m3u8
+#EXTINF:-1,Глазами Туриста
+https://str2.tvcom.uz/163/index.m3u8?token=a47f68a410519c236aa2d97aa2563f07
 #EXTINF:-1,Animal Planet
 https://bl.rutube.ru/livestream/4004c8f6817b9ae1bd0d418905ae2b02/index.m3u8?s=PDgxo-WVmil_146claVt9A&e=2097754099&scheme=https
 #EXTINF:-1 tvg-id="NationalGeographic.mx@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png",National Geographic (1080p)
 http://138.121.15.230:9002/NAT-GEO/index.m3u8
-#EXTINF:-1 catchup="append" catchup-days="7" catchup-type="flussonic",Родное кино
-http://hls.stb.md/RODNOIE_KINO_H264/video.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpcCI6IjEwOS4yMDEuMTUyLjE4MSIsIm5iZiI6MTc5ODAxMjAwMywiZXhwIjoxNzk4MDk4NDAzLCJpYXQiOjE3OTgwMTIwMDMsImlzcyI6InN0Yi5zdGFybmV0Lm1kIn0.MPKCN7aNzOJc0kk5JVFc_W7Kx0B-cHFUH_H6Lbjwlnk
+#EXTINF:-1,Родное кино
+https://str5.tvcom.uz/56/index.m3u8?token=a47f68a410519c236aa2d97aa2563f07
 #EXTINF:-1,Любимое кино
 http://31.210.208.171:8080/lubimoe_kino/index.m3u8?token=+W2MSER
 #EXTINF:-1,Investigation Discovery
