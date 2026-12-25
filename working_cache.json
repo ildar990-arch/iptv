@@ -32,8 +32,8 @@
     "url": "http://23.237.104.106:8080/USA_NAT_GEO_WILD/index.m3u8"
   },
   "viju explore": {
-    "inf": "#EXTINF:-1 tvg-id=\"ViasatExplore.bg@SD\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/7/71/Viasat_Explore_2026.svg\" http-user-agent=\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36\",Viasat Explore (Bulgaria) (1080p)",
-    "url": "https://shift03.isp.bg/ViasatExplorer_HD/index.m3u8"
+    "inf": "#EXTINF:-1 tvg-id=\"ViasatExplore.cz@SD\" tvg-logo=\"https://i.imgur.com/DyT5pKB.png\" http-user-agent=\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36\",Viasat Explore (Czech Republic)",
+    "url": "http://88.212.15.50/live/test_viasat_explore_atk_tv/playlist.m3u8"
   },
   "investigation discovery": {
     "inf": "#EXTINF:-1 tvg-id=\"InvestigationDiscovery.us@East\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png\",Investigation Discovery (United States) (1080p) [Geo-blocked]",
