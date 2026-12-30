@@ -13,8 +13,6 @@ http://bolshoe.tv
 http://188.113.190.12/329/index.m3u8
 #EXTINF:-1 tvg-id="Travel Channel HD",Travel Channel HD
 https://rtbcdn.ru
-#EXTINF:-1 ,Телепутешествия
-https://cdn.rostelekom-cdn.sbs/live/VAKZmSovoMeufxQR.m3u8
 #EXTINF:-1,НТВ СЕРИАЛ
 http://dmitry-tv.ddns.net/hls/CH_NTVSERIAL.m3u8
 #EXTINF:-1 tvg-id="NationalGeographicWild.us@East" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png",National Geographic Wild (United States) (1080p)
@@ -25,8 +23,8 @@ http://88.212.15.50/live/test_viasat_explore_atk_tv/playlist.m3u8
 https://rutube.ru
 #EXTINF:-1 ,НТВ-Хит
 https://cdn.rostelekom-cdn.sbs/live/VM4RRFgSw1UJgWNA.m3u8
-#EXTINF:-1 tvg-id="ZhivayaPlaneta.ru@SD" tvg-logo="https://i.imgur.com/onNv1tM.png",Zhivaya Planeta (576p)
-http://31.148.48.15/Zhivaya_Planeta/index.m3u8
+#EXTINF:-1 ,Живая планета
+https://cdn.rostelekom-cdn.sbs/live/AUROCpTCTMOh-DeR.m3u8
 #EXTINF:-1,Глазами туриста
 http://dmitry-tv.ddns.net/hls/CH_GLAZAMI_TURISTA.m3u8
 #EXTINF:-1 tvg-id="AnimalPlanet.uk@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png",Animal Planet (United Kingdom) (720p)
