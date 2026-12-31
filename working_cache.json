@@ -40,8 +40,8 @@
     "url": "http://45.251.32.131:8096/INVESTIGATION_DISCOVERY_HD/index.m3u8"
   },
   "нтв сериал": {
-    "inf": "#EXTINF:-1,НТВ СЕРИАЛ",
-    "url": "http://dmitry-tv.ddns.net/hls/CH_NTVSERIAL.m3u8"
+    "inf": "#EXTINF:-1,НТВ Сериал",
+    "url": "http://93.185.152.246:8002/play/ch41/index.m3u8"
   },
   "нтв хит": {
     "inf": "#EXTINF:-1 ,НТВ-Хит",
